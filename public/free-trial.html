@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Free Likes — SANATANI AUTOLIKES</title>
+<meta name="description" content="Claim your one-time free trial of UID-based profile likes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js"></script>
+</head>
+<body class="pb-20 lg:pb-0">
+
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--saffron)] to-[var(--vermilion)] flex items-center justify-center shrink-0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C12 2 7 8.5 7 13.5C7 16.5376 9.23858 19 12 19C14.7614 19 17 16.5376 17 13.5C17 8.5 12 2 12 2Z" fill="#1a0f05"/><path d="M12 19C13.3807 19 14.5 17.6569 14.5 16C14.5 14.3431 12 11.5 12 11.5C12 11.5 9.5 14.3431 9.5 16C9.5 17.6569 10.6193 19 12 19Z" fill="#1a0f05" fill-opacity="0.55"/></svg></span>
+      <span class="font-display font-bold text-base sm:text-lg whitespace-nowrap">SANATANI<span class="gradient-text hidden sm:inline"> AUTOLIKES</span></span>
+    </a>
+    <div class="flex items-center gap-3">
+      <div data-auth="guest" class="hidden items-center gap-3">
+        <a href="/login.html" class="btn btn-secondary">Sign In</a>
+      </div>
+      <div data-auth="user" class="hidden items-center gap-3">
+        <a href="/dashboard.html" class="btn btn-secondary">Dashboard</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="min-h-[calc(100vh-4rem)] flex items-center justify-center px-5 py-14">
+  <div class="w-full max-w-lg">
+    <div class="text-center mb-8">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[var(--saffron)] to-[var(--vermilion)] flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="gift" class="w-7 h-7 text-[#1a0f05]"></i>
+      </div>
+      <h1 class="font-display font-bold text-3xl mb-2">Claim Your Free Trial</h1>
+      <p class="text-[var(--text-secondary)]">Each account is eligible for one free trial. No payment required.</p>
+    </div>
+
+    <div class="glass-card p-7 sm:p-9">
+      <div id="guest-notice" class="hidden badge badge-warning w-full !justify-start mb-6">
+        <i data-lucide="lock" class="w-3.5 h-3.5"></i> Please sign in to claim your free trial.
+      </div>
+
+      <form id="trial-form">
+        <div class="mb-4">
+          <label class="field-label" for="uid">Profile UID</label>
+          <input class="input-field" type="text" id="uid" placeholder="Enter your UID" required>
+          <p class="field-error" id="uid-error"></p>
+        </div>
+        <div class="mb-6">
+          <label class="field-label" for="platform">Platform / Service Type</label>
+          <select class="input-field" id="platform" required>
+            <option value="general">General Profile</option>
+            <option value="instagram">Instagram</option>
+            <option value="facebook">Facebook</option>
+            <option value="gaming">Gaming Profile</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block justify-center" id="submit-btn">Activate Free Trial</button>
+      </form>
+
+      <div class="mt-6 p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-soft)] text-sm text-[var(--text-secondary)] leading-relaxed">
+        <i data-lucide="info" class="w-4 h-4 inline -mt-1 mr-1 text-[var(--saffron-bright)]"></i>
+        To activate your free trial, continue to our official Telegram bot and complete the required verification.
+      </div>
+    </div>
+  </div>
+</main>
+
+<nav class="bottom-nav lg:hidden flex items-center justify-around py-2">
+  <a href="/dashboard.html" class="flex flex-col items-center gap-1 text-[var(--text-secondary)] text-xs px-2 py-1"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Home</a>
+  <a href="/pricing.html" class="flex flex-col items-center gap-1 text-[var(--text-secondary)] text-xs px-2 py-1"><i data-lucide="shopping-cart" class="w-5 h-5"></i>Buy</a>
+  <a href="/orders.html" class="flex flex-col items-center gap-1 text-[var(--text-secondary)] text-xs px-2 py-1"><i data-lucide="list-ordered" class="w-5 h-5"></i>Orders</a>
+  <a href="/profile.html" class="flex flex-col items-center gap-1 text-[var(--text-secondary)] text-xs px-2 py-1"><i data-lucide="user-cog" class="w-5 h-5"></i>Profile</a>
+</nav>
+
+<script src="/js/app.js"></script>
+<script>
+(async () => {
+  App.initIcons();
+  const session = await App.renderAuthNav();
+  if (!session.authenticated) {
+    document.getElementById('guest-notice').classList.remove('hidden');
+    document.getElementById('guest-notice').classList.add('flex');
+  }
+
+  document.getElementById('trial-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const session = await App.renderAuthNav();
+    if (!session.authenticated) {
+      window.location.href = '/login.html?redirect=/free-trial.html';
+      return;
+    }
+
+    const uid = document.getElementById('uid').value.trim();
+    const platform = document.getElementById('platform').value;
+    if (!/^[a-zA-Z0-9_-]{3,30}$/.test(uid)) {
+      App.showFieldError('uid', 'UID must be 3-30 characters: letters, numbers, - or _ only.');
+      return;
+    }
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Activating…';
+    try {
+      const result = await App.api('/api/free-trial/claim', { method: 'POST', body: { uid, platform } });
+      App.toast(result.message, 'success', 6000);
+      setTimeout(() => window.open(result.telegramDeepLink, '_blank'), 500);
+      setTimeout(() => window.location.href = '/dashboard.html', 1800);
+    } catch (err) {
+      App.toast(err.message, 'error');
+      btn.disabled = false;
+      btn.textContent = 'Activate Free Trial';
+    }
+  });
+})();
+</script>
+</body>
+</html>

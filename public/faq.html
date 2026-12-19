@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — SANATANI AUTOLIKES</title>
+<meta name="description" content="Frequently asked questions about SANATANI AUTOLIKES — UID-based likes, payments, free trial and delivery.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js"></script>
+</head>
+<body>
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--saffron)] to-[var(--vermilion)] flex items-center justify-center shrink-0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C12 2 7 8.5 7 13.5C7 16.5376 9.23858 19 12 19C14.7614 19 17 16.5376 17 13.5C17 8.5 12 2 12 2Z" fill="#1a0f05"/><path d="M12 19C13.3807 19 14.5 17.6569 14.5 16C14.5 14.3431 12 11.5 12 11.5C12 11.5 9.5 14.3431 9.5 16C9.5 17.6569 10.6193 19 12 19Z" fill="#1a0f05" fill-opacity="0.55"/></svg></span>
+      <span class="font-display font-bold text-base sm:text-lg whitespace-nowrap">SANATANI<span class="gradient-text hidden sm:inline"> AUTOLIKES</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--text-secondary)]">
+      <a href="/index.html" class="hover:text-[var(--text-primary)]">Home</a>
+      <a href="/pricing.html" class="hover:text-[var(--text-primary)]">Pricing</a>
+      <a href="/about.html" class="hover:text-[var(--text-primary)]">About</a>
+      <a href="/faq.html" class="text-[var(--text-primary)]">FAQ</a>
+      <a href="/contact.html" class="hover:text-[var(--text-primary)]">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <div data-auth="guest" class="hidden md:flex items-center gap-3">
+        <a href="/login.html" class="btn btn-ghost !px-3">Sign In</a>
+        <a href="/register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <div data-auth="user" class="hidden md:flex items-center gap-3">
+        <a href="/dashboard.html" class="btn btn-secondary">Dashboard</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex items-center justify-center text-[var(--text-secondary)]" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--border-soft)] px-5 py-4 space-y-3 text-sm">
+    <a href="/index.html" class="block py-1">Home</a>
+    <a href="/pricing.html" class="block py-1">Pricing</a>
+    <a href="/about.html" class="block py-1">About</a>
+    <a href="/faq.html" class="block py-1">FAQ</a>
+    <a href="/contact.html" class="block py-1">Contact</a>
+    <div data-auth="guest" class="hidden pt-2">
+      <div class="flex gap-3">
+        <a href="/login.html" class="btn btn-secondary flex-1 justify-center">Sign In</a>
+        <a href="/register.html" class="btn btn-primary flex-1 justify-center">Get Started</a>
+      </div>
+    </div>
+    <div data-auth="user" class="hidden pt-2">
+      <a href="/dashboard.html" class="btn btn-primary btn-block justify-center">Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<header class="section !pb-10 text-center">
+  <div class="max-w-2xl mx-auto px-5">
+    <h1 class="font-display font-bold text-4xl mb-4">Frequently Asked Questions</h1>
+    <p class="text-[var(--text-secondary)]">Everything you need to know about orders, payments and delivery.</p>
+  </div>
+</header>
+
+<section class="!pt-0 pb-20">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 space-y-3" id="faq-list"></div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="/js/app.js"></script>
+<script src="/js/footer.js"></script>
+<script>
+App.renderAuthNav();
+const faqs = [
+  ['What is a UID and where do I find it?', 'A UID (unique identifier) is the public ID tied to your profile on the relevant platform. It is typically visible on your profile page or in your account settings — never your password.'],
+  ['Do I need to create an account to browse the site?', 'No. You can view pricing, FAQs and all information pages without signing in. An account is only required to claim a free trial or place a paid order.'],
+  ['How are payments verified?', 'Every payment is verified on our backend using Razorpay\'s server-side signature verification, with webhook confirmation as a second check. We never mark an order as paid based only on what the browser reports.'],
+  ['What happens after I pay?', 'Your order status updates to "Processing" in your dashboard, and our team is notified through our Telegram bot integration to begin coordinating delivery.'],
+  ['Is my payment information stored on your servers?', 'No. We never store card numbers, CVV, or other sensitive payment credentials. Razorpay handles the actual payment processing.'],
+  ['Can I get more than one free trial?', 'Each account is eligible for one free trial, with additional checks in place (such as UID and network-based cooldowns) to keep the offer fair for everyone.'],
+  ['What if I enter the wrong UID?', 'Please double-check your UID before submitting an order — delivery depends on an accurate value, and responsibility for providing the correct UID rests with the customer, as described in our Terms & Conditions.'],
+  ['How do refunds work?', 'For eligible failed or undelivered orders, refunds are initiated to the original payment method within 3–5 working days, subject to payment-provider processing. See our Refund Policy for full details.'],
+  ['How can I contact support?', 'Use our Contact page, email us directly, or message our Telegram bot — whichever is most convenient for you.'],
+];
+document.getElementById('faq-list').innerHTML = faqs.map(([q, a], i) => `
+  <details class="glass-card p-5" ${i === 0 ? 'open' : ''}>
+    <summary class="font-semibold cursor-pointer list-none flex items-center justify-between gap-4">
+      <span>${q}</span>
+      <i data-lucide="chevron-down" class="w-4 h-4 text-[var(--text-muted)] shrink-0"></i>
+    </summary>
+    <p class="text-sm text-[var(--text-secondary)] mt-3 leading-relaxed">${a}</p>
+  </details>
+`).join('');
+App.initIcons();
+</script>
+</body>
+</html>

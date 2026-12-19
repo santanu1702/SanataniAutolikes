@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — SANATANI AUTOLIKES</title>
+<meta name="description" content="Choose from STARTER, POPULAR, PRO or MEGA plans and get UID-based profile likes delivered through our Telegram bot.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--saffron)] to-[var(--vermilion)] flex items-center justify-center shrink-0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C12 2 7 8.5 7 13.5C7 16.5376 9.23858 19 12 19C14.7614 19 17 16.5376 17 13.5C17 8.5 12 2 12 2Z" fill="#1a0f05"/><path d="M12 19C13.3807 19 14.5 17.6569 14.5 16C14.5 14.3431 12 11.5 12 11.5C12 11.5 9.5 14.3431 9.5 16C9.5 17.6569 10.6193 19 12 19Z" fill="#1a0f05" fill-opacity="0.55"/></svg></span>
+      <span class="font-display font-bold text-base sm:text-lg whitespace-nowrap">SANATANI<span class="gradient-text hidden sm:inline"> AUTOLIKES</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--text-secondary)]">
+      <a href="/index.html" class="hover:text-[var(--text-primary)]">Home</a>
+      <a href="/pricing.html" class="text-[var(--text-primary)]">Pricing</a>
+      <a href="/about.html" class="hover:text-[var(--text-primary)]">About</a>
+      <a href="/faq.html" class="hover:text-[var(--text-primary)]">FAQ</a>
+      <a href="/contact.html" class="hover:text-[var(--text-primary)]">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <div data-auth="guest" class="hidden md:flex items-center gap-3">
+        <a href="/login.html" class="btn btn-ghost !px-3">Sign In</a>
+        <a href="/register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <div data-auth="user" class="hidden md:flex items-center gap-3">
+        <a href="/dashboard.html" class="btn btn-secondary">Dashboard</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex items-center justify-center text-[var(--text-secondary)]" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--border-soft)] px-5 py-4 space-y-3 text-sm">
+    <a href="/index.html" class="block py-1">Home</a>
+    <a href="/pricing.html" class="block py-1">Pricing</a>
+    <a href="/about.html" class="block py-1">About</a>
+    <a href="/faq.html" class="block py-1">FAQ</a>
+    <a href="/contact.html" class="block py-1">Contact</a>
+    <div data-auth="guest" class="hidden pt-2">
+      <div class="flex gap-3">
+        <a href="/login.html" class="btn btn-secondary flex-1 justify-center">Sign In</a>
+        <a href="/register.html" class="btn btn-primary flex-1 justify-center">Get Started</a>
+      </div>
+    </div>
+    <div data-auth="user" class="hidden pt-2">
+      <a href="/dashboard.html" class="btn btn-primary btn-block justify-center">Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<header class="section !pb-10 text-center">
+  <div class="max-w-2xl mx-auto px-5">
+    <h1 class="font-display font-bold text-4xl mb-4">Simple, transparent pricing</h1>
+    <p class="text-[var(--text-secondary)]">All plans include order tracking in your dashboard and delivery coordinated through our Telegram bot.</p>
+  </div>
+</header>
+
+<section class="!pt-0 pb-20">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div id="plans-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
+      <div class="text-center col-span-full py-10 text-[var(--text-muted)]">Loading plans…</div>
+    </div>
+  </div>
+</section>
+
+<section class="pb-20">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 glass-card p-8 flex items-start gap-4">
+    <i data-lucide="shield-check" class="w-6 h-6 text-[var(--saffron-bright)] shrink-0 mt-0.5"></i>
+    <div>
+      <h3 class="font-semibold mb-1">Payments processed securely through Razorpay</h3>
+      <p class="text-sm text-[var(--text-secondary)]">We never store your card number or CVV. Every payment is verified on our server before any order is marked as paid.</p>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<!-- ============ UID / Buy Modal ============ -->
+<div id="buy-modal" class="modal-backdrop hidden">
+  <div class="glass-card bg-[var(--bg-raised)] p-7 w-full max-w-md">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="font-display font-bold text-xl">Complete Your Order</h3>
+      <button id="modal-close" class="text-[var(--text-muted)] hover:text-[var(--text-primary)]"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <p class="text-sm text-[var(--text-secondary)] mb-5">Plan: <strong id="modal-plan-name" class="text-[var(--text-primary)]"></strong> — <span id="modal-plan-price" class="text-[var(--saffron-bright)] font-semibold"></span></p>
+    <form id="buy-form">
+      <div class="mb-4">
+        <label class="field-label" for="buy-uid">Profile UID</label>
+        <input class="input-field" type="text" id="buy-uid" placeholder="Enter your UID" required>
+        <p class="field-error" id="buy-uid-error"></p>
+      </div>
+      <div class="mb-6">
+        <label class="field-label" for="buy-platform">Platform / Service Type</label>
+        <select class="input-field" id="buy-platform" required>
+          <option value="general">General Profile</option>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+          <option value="gaming">Gaming Profile</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block justify-center" id="buy-submit-btn">Proceed to Payment</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script src="/js/footer.js"></script>
+<script>
+let selectedPlan = null;
+
+function planCardHtml(plan) {
+  return `
+  <div class="glass-card plan-card ${plan.popular ? 'popular' : ''}">
+    ${plan.popular ? '<span class="plan-ribbon">Most Popular</span>' : ''}
+    <h3 class="font-display font-bold text-xl mb-1">${plan.name}</h3>
+    <p class="text-sm text-[var(--text-secondary)] mb-5">${plan.likes} Likes</p>
+    <p class="font-display font-extrabold text-4xl mb-1">${App.formatCurrency(plan.price)}</p>
+    <p class="text-xs text-[var(--text-muted)] mb-6">one-time payment</p>
+    <ul class="space-y-2.5 mb-7 flex-1">
+      ${plan.features.map((f) => `<li class="flex items-start gap-2 text-sm text-[var(--text-secondary)]"><i data-lucide="check" class="w-4 h-4 text-[var(--saffron-bright)] mt-0.5 shrink-0"></i>${f}</li>`).join('')}
+    </ul>
+    <button class="btn ${plan.popular ? 'btn-primary' : 'btn-secondary'} btn-block justify-center buy-btn" data-plan="${plan.id}">Buy Now</button>
+  </div>`;
+}
+
+(async () => {
+  App.initIcons();
+  const session = await App.renderAuthNav();
+  const cfg = await App.getBrandConfig();
+  document.getElementById('plans-grid').innerHTML = cfg.plans.map(planCardHtml).join('');
+  App.initIcons();
+
+  document.querySelectorAll('.buy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const session = await App.renderAuthNav();
+      if (!session.authenticated) {
+        window.location.href = '/login.html?redirect=/pricing.html';
+        return;
+      }
+      selectedPlan = cfg.plans.find((p) => p.id === btn.dataset.plan);
+      document.getElementById('modal-plan-name').textContent = selectedPlan.name;
+      document.getElementById('modal-plan-price').textContent = App.formatCurrency(selectedPlan.price);
+      document.getElementById('buy-modal').classList.remove('hidden');
+    });
+  });
+
+  document.getElementById('modal-close').addEventListener('click', () => {
+    document.getElementById('buy-modal').classList.add('hidden');
+  });
+
+  document.getElementById('buy-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const uid = document.getElementById('buy-uid').value.trim();
+    const platform = document.getElementById('buy-platform').value;
+    if (!/^[a-zA-Z0-9_-]{3,30}$/.test(uid)) {
+      App.showFieldError('buy-uid', 'UID must be 3-30 characters: letters, numbers, - or _ only.');
+      return;
+    }
+    const btn = document.getElementById('buy-submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Processing…';
+
+    try {
+      const result = await App.api('/api/payments/create-order', {
+        method: 'POST',
+        body: { planId: selectedPlan.id, uid, platform },
+      });
+
+      if (!result.razorpayEnabled) {
+        document.getElementById('buy-modal').classList.add('hidden');
+        App.toast(result.message, 'success', 6000);
+        window.open(result.telegramDeepLink, '_blank');
+        return;
+      }
+
+      const rzp = new Razorpay({
+        key: result.razorpayKeyId,
+        amount: result.amountInPaise,
+        currency: result.currency,
+        name: result.brandName,
+        description: `${selectedPlan.name} — ${selectedPlan.likes} Likes`,
+        order_id: result.razorpayOrderId,
+        handler: async function (response) {
+          try {
+            const verifyRes = await App.api('/api/payments/verify', {
+              method: 'POST',
+              body: {
+                orderId: result.order.id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              },
+            });
+            App.toast('Payment successful! Redirecting to your orders…', 'success');
+            setTimeout(() => window.location.href = '/orders.html', 1200);
+          } catch (err) {
+            App.toast(err.message, 'error');
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            App.toast('Payment was not completed. Your order remains pending.', 'error');
+          },
+        },
+        theme: { color: '#ff7a1a' },
+      });
+      document.getElementById('buy-modal').classList.add('hidden');
+      rzp.open();
+    } catch (err) {
+      App.toast(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Proceed to Payment';
+    }
+  });
+})();
+</script>
+</body>
+</html>

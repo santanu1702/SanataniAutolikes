@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refund &amp; Cancellation Policy — SANATANI AUTOLIKES</title>
+<meta name="description" content="Refund and cancellation terms for SANATANI AUTOLIKES digital UID-based likes orders.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--saffron)] to-[var(--vermilion)] flex items-center justify-center shrink-0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C12 2 7 8.5 7 13.5C7 16.5376 9.23858 19 12 19C14.7614 19 17 16.5376 17 13.5C17 8.5 12 2 12 2Z" fill="#1a0f05"/><path d="M12 19C13.3807 19 14.5 17.6569 14.5 16C14.5 14.3431 12 11.5 12 11.5C12 11.5 9.5 14.3431 9.5 16C9.5 17.6569 10.6193 19 12 19Z" fill="#1a0f05" fill-opacity="0.55"/></svg></span>
+      <span class="font-display font-bold text-base sm:text-lg whitespace-nowrap">SANATANI<span class="gradient-text hidden sm:inline"> AUTOLIKES</span></span>
+    </a>
+    <a href="/index.html" class="btn btn-secondary">Back to Home</a>
+  </div>
+</nav>
+
+<section class="section">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+    <h1 class="font-display font-bold text-4xl mb-2">Refund &amp; Cancellation Policy</h1>
+    <p class="text-sm text-[var(--text-muted)] mb-10">Last updated: <span id="updated-date"></span></p>
+
+    <div class="space-y-8 text-[var(--text-secondary)] leading-relaxed">
+      <div class="glass-card p-7">
+        <h2 class="font-display font-semibold text-lg text-[var(--text-primary)] mb-3">Eligible Refunds</h2>
+        <p>For eligible failed or undelivered orders, refunds will be initiated to the original payment method within 3–5 working days, subject to payment-provider processing. An order is generally considered eligible for a refund when payment was successfully verified but the ordered likes were not delivered due to an error on our end.</p>
+      </div>
+
+      <div class="glass-card p-7">
+        <h2 class="font-display font-semibold text-lg text-[var(--text-primary)] mb-3">Non-Eligible Cases</h2>
+        <p>Orders are not eligible for a refund where delivery failed because of an incorrect, invalid or expired UID submitted by the customer. We strongly encourage double-checking your UID before completing an order.</p>
+      </div>
+
+      <div class="glass-card p-7">
+        <h2 class="font-display font-semibold text-lg text-[var(--text-primary)] mb-3">Cancellations</h2>
+        <p>No cancellation is possible once digital service delivery has started. Because this is a digital service fulfilled shortly after payment verification, cancellation requests must be made before delivery begins by contacting support immediately after placing an order.</p>
+      </div>
+
+      <div class="glass-card p-7">
+        <h2 class="font-display font-semibold text-lg text-[var(--text-primary)] mb-3">How to Request a Refund</h2>
+        <p>To request a refund for an eligible order, contact our support team via the <a href="/contact.html" class="text-[var(--saffron-bright)] hover:underline">Contact page</a> or our Telegram bot, including your order ID (visible on your My Orders page) and a brief description of the issue.</p>
+      </div>
+
+      <div class="glass-card p-7">
+        <h2 class="font-display font-semibold text-lg text-[var(--text-primary)] mb-3">Processing Time</h2>
+        <p>Once a refund is approved, it is initiated to your original payment method within 3–5 working days. The exact time it takes to reflect in your account depends on your bank or payment provider and is outside our direct control.</p>
+      </div>
+
+      <div class="glass-card p-7">
+        <h2 class="font-display font-semibold text-lg text-[var(--text-primary)] mb-3">Free Trial Orders</h2>
+        <p>Free trial orders involve no payment and are therefore not eligible for monetary refunds. If a free trial fails to deliver correctly, please contact support so we can investigate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="/js/app.js"></script>
+<script src="/js/footer.js"></script>
+<script>
+document.getElementById('updated-date').textContent = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+App.renderAuthNav();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /orders.html
+Disallow: /profile.html
+Disallow: /free-trial.html
+Disallow: /api/
+
+Sitemap: /sitemap.xml

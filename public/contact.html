@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — SANATANI AUTOLIKES</title>
+<meta name="description" content="Contact SANATANI AUTOLIKES support via email, phone, Telegram bot or our contact form.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js"></script>
+</head>
+<body>
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--saffron)] to-[var(--vermilion)] flex items-center justify-center shrink-0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C12 2 7 8.5 7 13.5C7 16.5376 9.23858 19 12 19C14.7614 19 17 16.5376 17 13.5C17 8.5 12 2 12 2Z" fill="#1a0f05"/><path d="M12 19C13.3807 19 14.5 17.6569 14.5 16C14.5 14.3431 12 11.5 12 11.5C12 11.5 9.5 14.3431 9.5 16C9.5 17.6569 10.6193 19 12 19Z" fill="#1a0f05" fill-opacity="0.55"/></svg></span>
+      <span class="font-display font-bold text-base sm:text-lg whitespace-nowrap">SANATANI<span class="gradient-text hidden sm:inline"> AUTOLIKES</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--text-secondary)]">
+      <a href="/index.html" class="hover:text-[var(--text-primary)]">Home</a>
+      <a href="/pricing.html" class="hover:text-[var(--text-primary)]">Pricing</a>
+      <a href="/about.html" class="hover:text-[var(--text-primary)]">About</a>
+      <a href="/faq.html" class="hover:text-[var(--text-primary)]">FAQ</a>
+      <a href="/contact.html" class="text-[var(--text-primary)]">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <div data-auth="guest" class="hidden md:flex items-center gap-3">
+        <a href="/login.html" class="btn btn-ghost !px-3">Sign In</a>
+        <a href="/register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <div data-auth="user" class="hidden md:flex items-center gap-3">
+        <a href="/dashboard.html" class="btn btn-secondary">Dashboard</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex items-center justify-center text-[var(--text-secondary)]" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--border-soft)] px-5 py-4 space-y-3 text-sm">
+    <a href="/index.html" class="block py-1">Home</a>
+    <a href="/pricing.html" class="block py-1">Pricing</a>
+    <a href="/about.html" class="block py-1">About</a>
+    <a href="/faq.html" class="block py-1">FAQ</a>
+    <a href="/contact.html" class="block py-1">Contact</a>
+    <div data-auth="guest" class="hidden pt-2">
+      <div class="flex gap-3">
+        <a href="/login.html" class="btn btn-secondary flex-1 justify-center">Sign In</a>
+        <a href="/register.html" class="btn btn-primary flex-1 justify-center">Get Started</a>
+      </div>
+    </div>
+    <div data-auth="user" class="hidden pt-2">
+      <a href="/dashboard.html" class="btn btn-primary btn-block justify-center">Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<header class="section !pb-10 text-center">
+  <div class="max-w-2xl mx-auto px-5">
+    <h1 class="font-display font-bold text-4xl mb-4">Get in touch</h1>
+    <p class="text-[var(--text-secondary)]">Our support team typically responds within one business day.</p>
+  </div>
+</header>
+
+<section class="!pt-0 pb-20">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[1fr_1.2fr] gap-8">
+    <div class="space-y-4">
+      <div class="glass-card p-6 flex items-start gap-4">
+        <i data-lucide="mail" class="w-5 h-5 text-[var(--saffron-bright)] mt-0.5"></i>
+        <div>
+          <p class="text-xs text-[var(--text-muted)] mb-1">Email</p>
+          <p class="font-semibold" id="contact-email">—</p>
+        </div>
+      </div>
+      <div class="glass-card p-6 flex items-start gap-4">
+        <i data-lucide="phone" class="w-5 h-5 text-[var(--saffron-bright)] mt-0.5"></i>
+        <div>
+          <p class="text-xs text-[var(--text-muted)] mb-1">Phone</p>
+          <p class="font-semibold" id="contact-phone">—</p>
+        </div>
+      </div>
+      <div class="glass-card p-6 flex items-start gap-4">
+        <i data-lucide="map-pin" class="w-5 h-5 text-[var(--saffron-bright)] mt-0.5"></i>
+        <div>
+          <p class="text-xs text-[var(--text-muted)] mb-1">Business Address</p>
+          <p class="font-semibold" id="contact-address">—</p>
+        </div>
+      </div>
+      <a id="contact-telegram" href="#" target="_blank" rel="noopener" class="glass-card p-6 flex items-start gap-4 hover:border-[var(--border-strong)]">
+        <i data-lucide="send" class="w-5 h-5 text-[var(--saffron-bright)] mt-0.5"></i>
+        <div>
+          <p class="text-xs text-[var(--text-muted)] mb-1">Telegram Bot</p>
+          <p class="font-semibold">Open NextGenAutoLikesBOT →</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="glass-card p-8">
+      <h2 class="font-display font-semibold text-xl mb-5">Send us a message</h2>
+      <form id="contact-form">
+        <div class="mb-4">
+          <label class="field-label" for="name">Full Name</label>
+          <input class="input-field" type="text" id="name" required>
+        </div>
+        <div class="mb-4">
+          <label class="field-label" for="email">Email Address</label>
+          <input class="input-field" type="email" id="email" required>
+        </div>
+        <div class="mb-4">
+          <label class="field-label" for="subject">Subject</label>
+          <input class="input-field" type="text" id="subject">
+        </div>
+        <div class="mb-6">
+          <label class="field-label" for="message">Message</label>
+          <textarea class="input-field" id="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block justify-center" id="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="/js/app.js"></script>
+<script src="/js/footer.js"></script>
+<script>
+(async () => {
+  App.renderAuthNav();
+  const cfg = await App.getBrandConfig();
+  document.getElementById('contact-email').textContent = cfg.brand.supportEmail;
+  document.getElementById('contact-phone').textContent = cfg.brand.supportPhone;
+  document.getElementById('contact-address').textContent = cfg.brand.address;
+  document.getElementById('contact-telegram').href = cfg.telegramBotUrl;
+  App.initIcons();
+})();
+
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Sending…';
+  try {
+    const res = await App.api('/api/contact', {
+      method: 'POST',
+      body: {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        subject: document.getElementById('subject').value.trim(),
+        message: document.getElementById('message').value.trim(),
+      },
+    });
+    App.toast(res.message, 'success');
+    document.getElementById('contact-form').reset();
+  } catch (err) {
+    App.toast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
+  }
+});
+</script>
+</body>
+</html>

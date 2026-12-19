@@ -1,0 +1,67 @@
+services:
+  - type: web
+    name: sanatani-autolikes
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: APP_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: BRAND_NAME
+        value: SANATANI AUTOLIKES
+      - key: BRAND_TAGLINE
+        value: Premium UID-Based Digital Likes Service
+      - key: SUPPORT_EMAIL
+        sync: false
+      - key: SUPPORT_PHONE
+        sync: false
+      - key: BUSINESS_ADDRESS
+        sync: false
+      - key: GSTIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: PGSSL
+        value: "true"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_CALLBACK_URL
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ADMIN_ID
+        sync: false
+      - key: TELEGRAM_BOT_URL
+        value: https://t.me/NextGenAutoLikesBOT
+      - key: TELEGRAM_BOT_USERNAME
+        value: NextGenAutoLikesBOT
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: FREE_TRIAL_COOLDOWN_HOURS
+        value: 24
+      - key: FREE_TRIAL_MAX_PER_ACCOUNT
+        value: 1

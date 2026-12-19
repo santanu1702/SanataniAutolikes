@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders — SANATANI AUTOLIKES</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js"></script>
+</head>
+<body class="pb-20 lg:pb-0">
+
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--saffron)] to-[var(--vermilion)] flex items-center justify-center shrink-0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C12 2 7 8.5 7 13.5C7 16.5376 9.23858 19 12 19C14.7614 19 17 16.5376 17 13.5C17 8.5 12 2 12 2Z" fill="#1a0f05"/><path d="M12 19C13.3807 19 14.5 17.6569 14.5 16C14.5 14.3431 12 11.5 12 11.5C12 11.5 9.5 14.3431 9.5 16C9.5 17.6569 10.6193 19 12 19Z" fill="#1a0f05" fill-opacity="0.55"/></svg></span>
+      <span class="font-display font-bold text-base sm:text-lg whitespace-nowrap">SANATANI<span class="gradient-text hidden sm:inline"> AUTOLIKES</span></span>
+    </a>
+    <div class="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-soft)] flex items-center justify-center font-display font-bold text-sm" id="avatar-initial">U</div>
+  </div>
+</nav>
+
+<div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 grid lg:grid-cols-[240px_1fr] gap-8">
+  <aside class="hidden lg:block">
+    <nav class="glass-card p-3 space-y-1 sticky top-24">
+      <a href="/dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard</a>
+      <a href="/free-trial.html" class="sidebar-link"><i data-lucide="gift" class="w-4 h-4"></i> Get Free Likes</a>
+      <a href="/pricing.html" class="sidebar-link"><i data-lucide="shopping-cart" class="w-4 h-4"></i> Buy Likes</a>
+      <a href="/orders.html" class="sidebar-link active"><i data-lucide="list-ordered" class="w-4 h-4"></i> My Orders</a>
+      <a href="/profile.html" class="sidebar-link"><i data-lucide="fingerprint" class="w-4 h-4"></i> Manage UID</a>
+      <a href="/profile.html" class="sidebar-link"><i data-lucide="user-cog" class="w-4 h-4"></i> Profile Settings</a>
+      <a href="/contact.html" class="sidebar-link"><i data-lucide="life-buoy" class="w-4 h-4"></i> Support</a>
+      <button data-action="logout" class="sidebar-link w-full text-left"><i data-lucide="log-out" class="w-4 h-4"></i> Logout</button>
+    </nav>
+  </aside>
+
+  <main>
+    <h1 class="font-display font-bold text-2xl sm:text-3xl mb-1">My Orders</h1>
+    <p class="text-[var(--text-secondary)] mb-7">Every order and its live status, straight from our database.</p>
+
+    <div class="glass-card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Plan</th><th>UID</th><th>Amount</th><th>Payment</th><th>Service</th><th>Date</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="orders-body">
+            <tr><td colspan="8" class="text-center py-10 text-[var(--text-muted)]">Loading orders…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Order detail modal -->
+<div id="order-modal" class="modal-backdrop hidden">
+  <div class="glass-card bg-[var(--bg-raised)] p-7 w-full max-w-md">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="font-display font-bold text-xl">Order Details</h3>
+      <button id="order-modal-close" class="text-[var(--text-muted)] hover:text-[var(--text-primary)]"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <dl class="space-y-3 text-sm" id="order-detail-body"></dl>
+  </div>
+</div>
+
+<nav class="bottom-nav lg:hidden flex items-center justify-around py-2">
+  <a href="/dashboard.html" class="flex flex-col items-center gap-1 text-[var(--text-secondary)] text-xs px-2 py-1"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Home</a>
+  <a href="/pricing.html" class="flex flex-col items-center gap-1 text-[var(--text-secondary)] text-xs px-2 py-1"><i data-lucide="shopping-cart" class="w-5 h-5"></i>Buy</a>
+  <a href="/orders.html" class="flex flex-col items-center gap-1 text-[var(--saffron-bright)] text-xs px-2 py-1"><i data-lucide="list-ordered" class="w-5 h-5"></i>Orders</a>
+  <a href="/profile.html" class="flex flex-col items-center gap-1 text-[var(--text-secondary)] text-xs px-2 py-1"><i data-lucide="user-cog" class="w-5 h-5"></i>Profile</a>
+</nav>
+
+<script src="/js/app.js"></script>
+<script>
+let allOrders = [];
+(async () => {
+  const session = await App.requireAuthOrRedirect();
+  if (!session.authenticated) return;
+  document.getElementById('avatar-initial').textContent = session.user.fullName.charAt(0).toUpperCase();
+
+  try {
+    const { orders } = await App.api('/api/orders');
+    allOrders = orders;
+    const tbody = document.getElementById('orders-body');
+    if (orders.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-[var(--text-muted)]">No orders yet. <a href="/pricing.html" class="text-[var(--saffron-bright)]">Buy your first plan →</a></td></tr>`;
+    } else {
+      tbody.innerHTML = orders.map((o) => `
+        <tr>
+          <td class="font-mono text-xs">${o.order_number}</td>
+          <td>${o.plan_id.toUpperCase()}</td>
+          <td class="font-mono text-xs">${o.uid}</td>
+          <td>${App.formatCurrency(o.amount)}</td>
+          <td>${App.statusBadge(o.payment_status)}</td>
+          <td>${App.statusBadge(o.service_status)}</td>
+          <td>${App.formatDate(o.created_at)}</td>
+          <td><button class="text-[var(--saffron-bright)] text-xs font-semibold view-order" data-id="${o.id}">View</button></td>
+        </tr>
+      `).join('');
+      document.querySelectorAll('.view-order').forEach((btn) => {
+        btn.addEventListener('click', () => showOrderDetail(btn.dataset.id));
+      });
+    }
+  } catch (err) {
+    App.toast(err.message, 'error');
+  }
+  App.initIcons();
+})();
+
+function showOrderDetail(id) {
+  const o = allOrders.find((x) => x.id === id);
+  if (!o) return;
+  document.getElementById('order-detail-body').innerHTML = `
+    <div class="flex justify-between"><dt class="text-[var(--text-muted)]">Order ID</dt><dd class="font-mono">${o.order_number}</dd></div>
+    <div class="flex justify-between"><dt class="text-[var(--text-muted)]">Plan</dt><dd>${o.plan_id.toUpperCase()}</dd></div>
+    <div class="flex justify-between"><dt class="text-[var(--text-muted)]">UID</dt><dd class="font-mono">${o.uid}</dd></div>
+    <div class="flex justify-between"><dt class="text-[var(--text-muted)]">Platform</dt><dd>${o.platform}</dd></div>
+    <div class="flex justify-between"><dt class="text-[var(--text-muted)]">Amount</dt><dd>${App.formatCurrency(o.amount)}</dd></div>
+    <div class="flex justify-between"><dt class="text-[var(--text-muted)]">Payment Status</dt><dd>${App.statusBadge(o.payment_status)}</dd></div>
+    <div class="flex justify-between"><dt class="text-[var(--text-muted)]">Service Status</dt><dd>${App.statusBadge(o.service_status)}</dd></div>
+    <div class="flex justify-between"><dt class="text-[var(--text-muted)]">Transaction Ref</dt><dd class="font-mono text-xs">${o.transaction_ref || '—'}</dd></div>
+    <div class="flex justify-between"><dt class="text-[var(--text-muted)]">Order Date</dt><dd>${App.formatDate(o.created_at)}</dd></div>
+  `;
+  document.getElementById('order-modal').classList.remove('hidden');
+  App.initIcons();
+}
+document.getElementById('order-modal-close').addEventListener('click', () => {
+  document.getElementById('order-modal').classList.add('hidden');
+});
+</script>
+</body>
+</html>
